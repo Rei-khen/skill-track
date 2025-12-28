@@ -1,0 +1,55 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+//model user
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(255)
+  email     String   @unique @db.VarChar(255)
+  password  String   @db.VarChar(255)
+  create_at DateTime @default(now())
+
+  skills     Skill[]
+  activities Activity[]
+
+  @@map("users")
+}
+
+model Skill {
+  id          Int      @id @default(autoincrement())
+  user_id     Int
+  name        String   @db.VarChar(255)
+  category    String   @db.VarChar(255)
+  level       String   @db.VarChar(255)
+  progress    Int
+  notes       String?  @db.Text
+  target_date DateTime @db.Date
+
+  user User @relation(fields: [user_id], references: [id])
+
+  @@map("skills")
+}
+
+model Activity{
+  id Int @id @default(autoincrement())
+  user_id Int
+  description String @db.Text
+  created_at DateTime @default(now())
+
+  user User @relation(fields: [user_id], references: [id])
+
+  @@map("activities")
+}
