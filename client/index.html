@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="hasil">:)</h1>
+    <button id="testing">tekan aku untuk menampilkan tulisan dari server</button>
+
+    <script>
+        const hasil = document.getElementById("hasil")
+        const tombol = document.getElementById("testing")
+        tombol.addEventListener("click", async(e)=>{
+            e.preventDefault()
+            try{
+                const teks = await fetch("http://localhost:3000/api/tes")
+                const data = await teks.json()
+                console.log(data.pesan)
+                hasil.innerText = data.pesan
+            }catch(err){
+                console.log({
+                    statusCode : 500,
+                    message : "terjadi kesalahan pada saat fecth data",
+                    error : err,
+                })
+            }
+              
+        })
+
+        
+    </script>
+</body>
+</html>
