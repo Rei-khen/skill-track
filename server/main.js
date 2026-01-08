@@ -2,10 +2,12 @@ const express = require('express')
 app = express()
 const cors = require("cors")
 const prisma = require("./configs/db")
+const cookieParser = require('cookie-parser')
 
 //middleware
 app.use(cors())
 app.use(express.json())
+app.use(cookieParser())
 
 //import routes
 const authRoutes = require("./routes/authRoutes")

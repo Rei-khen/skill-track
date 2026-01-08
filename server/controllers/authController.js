@@ -48,5 +48,56 @@ const register = async (req, res) => {
   }
 };
 
+//fungsi untuk login user
+const login = async(req, res) =>{
+  const {email, password} = req.body
+
+  try{
+    //query data user dengan email mereka
+    const user = await prisma.user.findUnique({where : {email}})
+    
+    //kondisi apabila user tidak ditemukan
+    if(!user){
+      return res.status(400).json({code: 400, message : "email atau password salah"})
+    }
+
+    //kondisi apabila password yang diinput tidak sesuai
+    const validPassword = await bcrypt.compare(password, user.password)
+    if(!validPassword){
+      return res.status(400).json({code : 400, message : "email atau password salah"})
+    }
+
+    //buat token
+    const token = jwt.sign(
+      {userId : user.id, email : user.email},
+      jwt_secret,
+      {expiresIn : '24h'}
+    )
+
+    //set cookie di respon
+    res.cookie("auth", token,{
+      httpOnly : true,
+      secure : false,
+      maxAge : 24 * 60 * 60 * 1000,
+      sameSite : 'lax'
+    })
+
+    //kirim respon berhasil 
+    res.status(200).json({
+      code : 200,
+      message : 'login berhasil',
+      user : {id : user.id, name : user.name, emil : user.email}
+    })
+
+
+  }catch(err){
+    res.status(500).json({
+      code : 500,
+      message : "ada kesalahan di server",
+      error : err
+    })
+  }
+}
+
 //export fungsi controller keluar dari fungsi ini
-module.exports = { register };
+module.exports = { register, login };
