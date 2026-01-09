@@ -3,7 +3,7 @@ const jwt = require("jsonwebtoken");
 const prisma = require("../configs/db");
 
 //ini rahasia jsonwebtoke, di taruh di .env
-const jwt_secret = process.env.JWT_SECRET || "ini pesan super rahasia admin";
+const jwt_secret = process.env.JWT_SECRET;
 
 //fungsi untuk register user
 const register = async (req, res) => {

@@ -4,6 +4,9 @@ const cors = require("cors")
 const prisma = require("./configs/db")
 const cookieParser = require('cookie-parser')
 
+//dotenv
+require("dotenv").config()
+
 //middleware
 app.use(cors())
 app.use(express.json())
